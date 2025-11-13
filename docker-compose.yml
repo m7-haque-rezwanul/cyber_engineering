@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  flask:
+    build:
+      context: .
+      dockerfile: flask_dockerfile
+    volumes:
+      - ./logs:/app/logs
+      # optional, if you want keys persisted:
+      # - ./keys:/app/keys
+    expose:
+      - "5000"
+
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx_dockerfile
+    depends_on:
+      - flask
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./certs:/etc/nginx/certs:ro
